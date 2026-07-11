@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix India - Watch TV Shows & Movies Online</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-locked">
+    <header class="hero app-content">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <nav class="nav container">
+            <a href="index.html" class="brand" aria-label="Netflix Home">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                <span class="logo-fallback">NETFLIX</span>
+            </a>
+            <div class="nav-actions">
+                <select id="language-select" class="lang-select" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <button type="button" class="btn btn-primary" id="btn-signin">Sign In</button>
+            </div>
+        </nav>
+
+        <section class="hero-content container">
+            <h1 data-i18n="heroTitle">Unlimited movies, TV shows and more</h1>
+            <p class="subtitle" data-i18n="heroSubtitle">Watch anywhere. Cancel anytime.</p>
+            <p class="subcopy" data-i18n="heroSubcopy">Ready to watch? Pick something from trending now.</p>
+            <button type="button" class="btn btn-primary btn-large" id="btn-play" data-i18n="playBtn">Play Trailer</button>
+        </section>
+    </header>
+
+    <main class="app-content">
+        <section class="content container" aria-labelledby="movies-heading">
+            <h2 id="movies-heading" data-i18n="moviesHeading">Trending Movies</h2>
+            <div class="grid" id="movies-container">
+                <p class="status" data-i18n="loadingMovies">Loading movies...</p>
+            </div>
+        </section>
+
+        <section class="content container" aria-labelledby="shows-heading">
+            <h2 id="shows-heading" data-i18n="showsHeading">Trending TV Shows</h2>
+            <div class="grid" id="tvshows-container">
+                <p class="status" data-i18n="loadingShows">Loading TV shows...</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="detail-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="detail-close" aria-label="Close">×</button>
+            <h3 id="detail-title"></h3>
+            <p id="detail-message"></p>
+        </div>
+    </div>
+
+    <div id="trailer-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="trailer-title">
+        <div class="modal-card trailer-card">
+            <button type="button" class="modal-close" id="trailer-close" aria-label="Close">×</button>
+            <h3 id="trailer-title" data-i18n="trailerTitle">Stranger Things Trailer</h3>
+            <div class="trailer-wrap">
+                <iframe
+                    id="trailer-frame"
+                    src=""
+                    title="Stranger Things Trailer"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal auth-modal open" aria-hidden="false" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="modal-card auth-card">
+            <h3 id="auth-title" data-i18n="authTitle">Sign in to continue</h3>
+            <p class="auth-sub" data-i18n="authSub">Please enter valid account credentials to enter the site.</p>
+            <form id="auth-form" class="auth-form">
+                <label for="auth-email" data-i18n="emailLabel">Email</label>
+                <input id="auth-email" type="email" placeholder="demo@netflix.com" required />
+                <label for="auth-password" data-i18n="passwordLabel">Password</label>
+                <input id="auth-password" type="password" placeholder="Enter password" required />
+                <button type="submit" class="btn btn-primary" data-i18n="signInBtn">Sign In</button>
+                <p id="auth-message" class="auth-message">Use demo account if needed: demo@netflix.com / password123</p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
